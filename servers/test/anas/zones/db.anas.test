@@ -1,0 +1,10 @@
+$TTL 86400
+@ IN SOA ns.anas.signed. admin.anas.signed. (
+    2026082001
+    3600
+    900
+    604800
+    86400 )
+@   IN NS ns.anas.signed.
+ns  IN A  172.30.0.72
+www IN A  172.30.0.73

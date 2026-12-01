@@ -17,42 +17,128 @@ services:
     container_name: unsigned
     networks: { dnsnet: { ipv4_address: 172.30.0.20 } }
     volumes:
-      - ./servers/unsigned/named.conf:/etc/bind/named.conf:ro
-      - ./servers/unsigned/zones:/var/lib/bind:ro
+      - ./servers/unsigned/unsigned/named.conf:/etc/bind/named.conf:ro
+      - ./servers/unsigned/unsigned/zones:/var/lib/bind:ro
 
   alpha:
     <<: *bind
     container_name: alpha
     networks: { dnsnet: { ipv4_address: 172.30.0.30 } }
     volumes:
-      - ./servers/alpha/named.conf:/etc/bind/named.conf:ro
-      - ./servers/alpha/zones:/var/lib/bind:ro
+      - ./servers/unsigned/alpha/named.conf:/etc/bind/named.conf:ro
+      - ./servers/unsigned/alpha/zones:/var/lib/bind:ro
+
+  wajid:
+    <<: *bind
+    container_name: wajid
+    networks: { dnsnet: { ipv4_address: 172.30.0.22 } }
+    volumes:
+      - ./servers/unsigned/wajid/named.conf:/etc/bind/named.conf:ro
+      - ./servers/unsigned/wajid/zones:/var/lib/bind:ro
+
+  briones:
+    <<: *bind
+    container_name: briones
+    networks: { dnsnet: { ipv4_address: 172.30.0.24 } }
+    volumes:
+      - ./servers/unsigned/briones/named.conf:/etc/bind/named.conf:ro
+      - ./servers/unsigned/briones/zones:/var/lib/bind:ro
+
+  santos:
+    <<: *bind
+    container_name: santos
+    networks: { dnsnet: { ipv4_address: 172.30.0.26 } }
+    volumes:
+      - ./servers/unsigned/santos/named.conf:/etc/bind/named.conf:ro
+      - ./servers/unsigned/santos/zones:/var/lib/bind:ro
 
   signed:
     <<: *bind
     container_name: signed
     networks: { dnsnet: { ipv4_address: 172.30.0.40 } }
     volumes:
-      - ./servers/signed/named.conf:/etc/bind/named.conf:ro
-      - ./servers/signed/zones:/var/lib/bind
-      - ./servers/signed/keys:/var/cache/bind
+      - ./servers/signed/signed/named.conf:/etc/bind/named.conf:ro
+      - ./servers/signed/signed/zones:/var/lib/bind
+      - ./servers/signed/signed/keys:/var/cache/bind
 
   beta:
     <<: *bind
     container_name: beta
     networks: { dnsnet: { ipv4_address: 172.30.0.50 } }
     volumes:
-      - ./servers/beta/named.conf:/etc/bind/named.conf:ro
-      - ./servers/beta/zones:/var/lib/bind
-      - ./servers/beta/keys:/var/cache/bind
+      - ./servers/signed/beta/named.conf:/etc/bind/named.conf:ro
+      - ./servers/signed/beta/zones:/var/lib/bind
+      - ./servers/signed/beta/keys:/var/cache/bind
 
   gamma:
     <<: *bind
     container_name: gamma
     networks: { dnsnet: { ipv4_address: 172.30.0.60 } }
     volumes:
-      - ./servers/gamma/named.conf:/etc/bind/named.conf:ro
-      - ./servers/gamma/zones:/var/lib/bind:ro
+      - ./servers/signed/gamma/named.conf:/etc/bind/named.conf:ro
+      - ./servers/signed/gamma/zones:/var/lib/bind:ro
+
+  mohd:
+    <<: *bind
+    container_name: mohd
+    networks: { dnsnet: { ipv4_address: 172.30.0.42 } }
+    volumes:
+      - ./servers/signed/mohd/named.conf:/etc/bind/named.conf:ro
+      - ./servers/signed/mohd/zones:/var/lib/bind:ro
+
+  alex:
+    <<: *bind
+    container_name: alex
+    networks: { dnsnet: { ipv4_address: 172.30.0.44 } }
+    volumes:
+      - ./servers/signed/alex/named.conf:/etc/bind/named.conf:ro
+      - ./servers/signed/alex/zones:/var/lib/bind
+      - ./servers/signed/alex/keys:/var/cache/bind
+
+  steve:
+    <<: *bind
+    container_name: steve
+    networks: { dnsnet: { ipv4_address: 172.30.0.46 } }
+    volumes:
+      - ./servers/signed/steve/named.conf:/etc/bind/named.conf:ro
+      - ./servers/signed/steve/zones:/var/lib/bind
+      - ./servers/signed/steve/keys:/var/cache/bind
+
+  test:
+    <<: *bind
+    container_name: test
+    networks: { dnsnet: { ipv4_address: 172.30.0.70 } }
+    volumes:
+      - ./servers/test/test/named.conf:/etc/bind/named.conf:ro
+      - ./servers/test/test/zones:/var/lib/bind
+      - ./servers/test/test/keys:/var/cache/bind
+
+  anas:
+    <<: *bind
+    container_name: anas
+    networks: { dnsnet: { ipv4_address: 172.30.0.72 } }
+    volumes:
+      - ./servers/test/anas/named.conf:/etc/bind/named.conf:ro
+      - ./servers/test/anas/zones:/var/lib/bind
+      - ./servers/test/anas/keys:/var/cache/bind
+
+  parra:
+    <<: *bind
+    container_name: parra
+    networks: { dnsnet: { ipv4_address: 172.30.0.74 } }
+    volumes:
+      - ./servers/test/parra/named.conf:/etc/bind/named.conf:ro
+      - ./servers/test/parra/zones:/var/lib/bind
+      - ./servers/test/parra/keys:/var/cache/bind
+
+  salas:
+    <<: *bind
+    container_name: salas
+    networks: { dnsnet: { ipv4_address: 172.30.0.76 } }
+    volumes:
+      - ./servers/test/salas/named.conf:/etc/bind/named.conf:ro
+      - ./servers/test/salas/zones:/var/lib/bind
+      - ./servers/test/salas/keys:/var/cache/bind
 
   recursive1:
     <<: *bind

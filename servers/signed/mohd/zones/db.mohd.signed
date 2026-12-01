@@ -1,0 +1,10 @@
+$TTL 86400
+@ IN SOA ns.mohd.signed. admin.mohd.signed. (
+    2026082001
+    3600
+    900
+    604800
+    86400 )
+@   IN NS ns.mohd.signed.
+ns  IN A  172.30.0.42
+www IN A  172.30.0.43

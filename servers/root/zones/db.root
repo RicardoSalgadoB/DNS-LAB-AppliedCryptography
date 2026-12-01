@@ -1,7 +1,7 @@
 $TTL 86400
 
 @ IN SOA ns.root. admin.root. (
-    2026081601
+    2026081607
     3600
     900
     604800
@@ -27,3 +27,11 @@ ns.unsigned. IN A 172.30.0.20
 signed. IN NS ns.signed.
 ns.signed. IN A 172.30.0.40
 signed. IN DS 425 13 2 DBAB6AF80A212B6214E89FA7133F13C909312E2FCAD3021727AB001670021D28
+
+; ==================================
+; TLD TEST
+; ==================================
+
+test. IN NS ns.test.
+ns.test. IN A 172.30.0.70
+test. IN DS 16726 13 2 CCE6F8B8E1EB58BBDE87D5C65AA816D71DCAE007AB8EC0F059887231D3E5E1DB

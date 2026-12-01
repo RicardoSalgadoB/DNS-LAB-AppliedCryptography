@@ -1,0 +1,10 @@
+$TTL 86400
+@ IN SOA ns.steve.signed. admin.steve.signed. (
+    2026082001
+    3600
+    900
+    604800
+    86400 )
+@   IN NS ns.steve.signed.
+ns  IN A  172.30.0.46
+www IN A  172.30.0.47

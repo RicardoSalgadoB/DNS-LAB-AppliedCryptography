@@ -1,0 +1,10 @@
+$TTL 86400
+@ IN SOA ns.santos.unsigned. admin.santos.unsigned. (
+    2026082001
+    3600
+    900
+    604800
+    86400 )
+@   IN NS ns.santos.unsigned.
+ns  IN A  172.30.0.26
+www IN A  172.30.0.27

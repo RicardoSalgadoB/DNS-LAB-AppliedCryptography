@@ -1,0 +1,10 @@
+$TTL 86400
+@ IN SOA ns.gamma.unsigned. admin.gamma.unsigned. (
+    2026082001
+    3600
+    900
+    604800
+    86400 )
+@   IN NS ns.gamma.unsigned.
+ns  IN A  172.30.0.60
+www IN A  172.30.0.61      ; any IP you like for the web host

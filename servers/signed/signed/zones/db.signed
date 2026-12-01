@@ -1,0 +1,32 @@
+$TTL 86400
+@ IN SOA ns.signed. admin.signed. (
+    2026082009   ; serial
+    3600         ; refresh
+    900          ; retry
+    604800       ; expire
+    86400 )      ; negative TTL
+@ IN NS ns.signed.
+ns.signed. IN A 172.30.0.40
+
+; Delegation to beta
+beta.signed.    IN NS ns.beta.signed.
+ns.beta.signed. IN A  172.30.0.50     ; glue record
+beta.signed. IN DS 45694 13 2 40CD441091EFA038156A783CC9710CCEED2F1A38C24F5B5003F9CAAC7B9D0289
+
+; Delegation to gamma
+gamma.signed.    IN NS ns.gamma.signed.
+ns.gamma.signed. IN A  172.30.0.60     ; glue record
+
+; Delegation to mohd
+mohd.signed.    IN NS ns.mohd.signed.
+ns.mohd.signed. IN A  172.30.0.42     ; glue record
+
+; Delegation to alex
+alex.signed.    IN NS ns.alex.signed.
+ns.alex.signed. IN A  172.30.0.44     ; glue record
+alex.signed. IN DS 62198 13 2 D487B4BAD3785F4AC017BC0DF5941D48A0AB15B4D32791B942A2F9976529A393
+
+; Delegation to steve
+steve.signed.    IN NS ns.steve.signed.
+ns.steve.signed. IN A  172.30.0.46     ; glue record
+steve.signed. IN DS 26480 13 2 9F1431B1A97FA6D2535D76FA88CE1D8BEB6308A5E47B403597D2848BCFD97541

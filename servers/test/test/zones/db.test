@@ -1,0 +1,23 @@
+$TTL 86400
+@ IN SOA ns.test. admin.test. (
+    2026082003   ; serial
+    3600         ; refresh
+    900          ; retry
+    604800       ; expire
+    86400 )      ; negative TTL
+@ IN NS ns.test.
+ns.test. IN A 172.30.0.70
+
+; Delegation to anas (NO DS record)
+anas.test.    IN NS ns.anas.test.
+ns.anas.test. IN A  172.30.0.72     ; glue record
+
+; Delegation to parra (Bad algorithm )
+parra.test.    IN NS ns.parra.test.
+ns.parra.test. IN A  172.30.0.74     ; glue record
+parra.test. IN DS 31186 8 2 E93226B98973CE52C8D8338EFC5DA0B2D9538FC2BCEE8902B2342C96D28927F3
+
+; Delegation to salas (Expired signatures)
+salas.test.    IN NS ns.salas.test.
+ns.salas.test. IN A  172.30.0.76     ; glue record
+salas.test. IN DS 32932 13 2 CE3A85D5B8869735A106A48205B28B91BE8F2A3F0A139BB98F4DC6A8318AD934

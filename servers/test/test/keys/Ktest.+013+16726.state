@@ -1,0 +1,19 @@
+; This is the state of key 16726, for test.
+Algorithm: 13
+Length: 256
+Lifetime: 0
+KSK: yes
+ZSK: yes
+Generated: 20261201030827 (Tue Dec  1 03:08:27 2026)
+Published: 20261201030827 (Tue Dec  1 03:08:27 2026)
+Active: 20261201030827 (Tue Dec  1 03:08:27 2026)
+PublishCDS: 20261202041327 (Wed Dec  2 04:13:27 2026)
+DNSKEYChange: 20261201030827 (Tue Dec  1 03:08:27 2026)
+ZRRSIGChange: 20261201030827 (Tue Dec  1 03:08:27 2026)
+KRRSIGChange: 20261201030827 (Tue Dec  1 03:08:27 2026)
+DSChange: 20261201030827 (Tue Dec  1 03:08:27 2026)
+DNSKEYState: rumoured
+ZRRSIGState: rumoured
+KRRSIGState: rumoured
+DSState: hidden
+GoalState: omnipresent

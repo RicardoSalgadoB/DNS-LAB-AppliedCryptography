@@ -1,0 +1,10 @@
+$TTL 86400
+@ IN SOA ns.salas.signed. admin.salas.signed. (
+    2026082001
+    3600
+    900
+    604800
+    86400 )
+@   IN NS ns.salas.signed.
+ns  IN A  172.30.0.76
+www IN A  172.30.0.77
