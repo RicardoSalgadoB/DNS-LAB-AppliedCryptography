@@ -155,3 +155,17 @@ This stops and removes the containers and networks created by Docker Compose. Pe
 - **Changes are not reflected:** Try rebuilding the containers using `docker compose up --build`.
 - **Command not found:** Verify that Docker Desktop is installed correctly and that the Docker CLI is available in your terminal.
 
+## Commands used 
+
+To generate .pcap files:
+
+```bash
+docker run --rm --net container:recursive1 -v "$PWD":/out nicolaka/netshoot \
+  tcpdump -i eth0 -w /out/recursive.pcap port 53
+```
+
+For zone enumeration:
+
+```bash
+docker exec client nmap -sSU -p 53 --script dns-nsec-enum --script-args dns-nsec-enum.domains=alex.signed 172.30.0.44
+```
