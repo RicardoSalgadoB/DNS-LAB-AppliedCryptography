@@ -1,13 +1,13 @@
 $ORIGIN .
 $TTL 0	; 0 seconds
 @			IN SOA	. . (
-				31         ; serial
+				3          ; serial
 				0          ; refresh (0 seconds)
 				0          ; retry (0 seconds)
 				0          ; expire (0 seconds)
 				0          ; minimum (0 seconds)
 				)
-			KEYDATA	20261202142003 20261122002157 19700101000000 257 3 8 (
+			KEYDATA	20261202162734 20261201162417 19700101000000 257 3 8 (
 				AwEAAaz/tAm8yTn4Mfeh5eyI96WSVexTBAvkMgJzkKTO
 				iW1vkIbzxeF3+/4RgWOq7HrxRixHlFlExOLAJr5emLvN
 				7SWXgnLh4+B5xQlNVz8Og8kvArMtNROxVQuCaSnIDdD5
@@ -17,9 +17,9 @@ $TTL 0	; 0 seconds
 				A4/ilBmSVIzuDWfdRUfhHdY6+cn8HFRm+2hM8AnXGXws
 				9555KrUB5qihylGa8subX2Nn6UwNR1AkUTV74bU=
 				) ; KSK; alg = RSASHA256; key id = 20326
-				; next refresh: Wed, 02 Dec 2026 14:20:03 GMT
-				; trusted since: Sun, 22 Nov 2026 00:21:57 GMT
-			KEYDATA	20261202142003 20261122002157 19700101000000 257 3 8 (
+				; next refresh: Wed, 02 Dec 2026 16:27:34 GMT
+				; trusted since: Tue, 01 Dec 2026 16:24:17 GMT
+			KEYDATA	20261202162734 20261201162417 19700101000000 257 3 8 (
 				AwEAAa96jeuknZlaeSrvyAJj6ZHv28hhOKkx3rLGXVaC
 				6rXTsDc449/cidltpkyGwCJNnOAlFNKF2jBosZBU5eeH
 				spaQWOmOElZsjICMQMC3aeHbGiShvZsx4wMYSjH8e7Vr
@@ -29,5 +29,5 @@ $TTL 0	; 0 seconds
 				u1TQNatX2XBuzZNQ1K+s2CXkPIZo7s6JgZyvaBevYtxP
 				vYLw4z9mR7K2vaF18UYH9Z9GNUUeayffKC73PYc=
 				) ; KSK; alg = RSASHA256; key id = 38696
-				; next refresh: Wed, 02 Dec 2026 14:20:03 GMT
-				; trusted since: Sun, 22 Nov 2026 00:21:57 GMT
+				; next refresh: Wed, 02 Dec 2026 16:27:34 GMT
+				; trusted since: Tue, 01 Dec 2026 16:24:17 GMT

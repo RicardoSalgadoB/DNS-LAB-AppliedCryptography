@@ -163,6 +163,7 @@ services:
     volumes:
       - ./servers/recursive3/named.conf:/etc/bind/named.conf:ro
       - ./servers/recursive3/zones:/var/lib/bind:ro
+      - ./audit-tool/dnssec_audit.py:/opt/dnssec_audit.py:ro
 
   client:
     image: nicolaka/netshoot      # multi-arch, runs natively on ARM
@@ -170,6 +171,13 @@ services:
     command: sleep infinity
     dns: [172.30.0.100]
     networks: { dnsnet: { ipv4_address: 172.30.0.200 } }
+
+  audit:
+    build: ./audit-tool
+    container_name: audit
+    dns: [172.30.0.100]
+    networks: { dnsnet: { ipv4_address: 172.30.0.210 } }
+    profiles: ["tools"]
 
 networks:
   dnsnet:
