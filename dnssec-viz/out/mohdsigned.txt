@@ -1,0 +1,30 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+signed [.] [.]
+  [.]  DS: 13/53831/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [.]  DNSKEY: 13/53831/257 [.]
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+mohd.signed [-] [-]
+  [.]  DS: NODATA
+  [.]    SOA: ns.signed. admin.signed. 2026082013 3600 900 604800 86400
+  [.]      RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: mohd.signed. ns.signed. NS RRSIG NSEC
+  [.]        RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [-]  A: NODATA
+  [-]    SOA: ns.mohd.signed. admin.mohd.signed. 2026082001 3600 900 604800 86400
+  [-]  NS: ns.mohd.signed.
+  [-]  CNAME: NODATA
+  [-]    SOA: ns.mohd.signed. admin.mohd.signed. 2026082001 3600 900 604800 86400
+  [-]  SOA: ns.MOhD.sIGNed. admin.MOhD.sIGNed. 2026082001 3600 900 604800 86400
+  [-]  MX: NODATA
+  [-]    SOA: ns.mohd.signed. admin.mohd.signed. 2026082001 3600 900 604800 86400
+  [-]  TXT: NODATA
+  [-]    SOA: ns.mohd.signed. admin.mohd.signed. 2026082001 3600 900 604800 86400
+  [-]  AAAA: NODATA
+  [-]    SOA: ns.mohd.signed. admin.mohd.signed. 2026082001 3600 900 604800 86400
+fla4y5ixhq.mohd.signed
+  [-]  A: NXDOMAIN
+  [-]    SOA: ns.mohd.signed. admin.mohd.signed. 2026082001 3600 900 604800 86400

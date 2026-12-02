@@ -1,0 +1,56 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+signed [.] [.]
+  [.]  DS: 13/53831/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [.]  DNSKEY: 13/53831/257 [.]
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+steve.signed [.] [.]
+  [.]  DS: 13/29849/2 [.]
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]  DNSKEY: 13/29849/257 [.]
+  [.]    RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]  A: NODATA
+  [.]    SOA: ns.steve.signed. admin.steve.signed. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC3: DV6FFVHF3NSMKC551J0DUV9S79HI5E1S.steve.signed. 1 0 0 - P4227S8B42G6ABG5B9NN81L19M2A1F6U NS SOA RRSIG DNSKEY NSEC3PARAM
+  [.]        RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]  NS: ns.steve.signed.
+  [.]    RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]  CNAME: NODATA
+  [.]    SOA: ns.steve.signed. admin.steve.signed. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC3: DV6FFVHF3NSMKC551J0DUV9S79HI5E1S.steve.signed. 1 0 0 - P4227S8B42G6ABG5B9NN81L19M2A1F6U NS SOA RRSIG DNSKEY NSEC3PARAM
+  [.]        RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]  SOA: ns.STEvE.SiGNED. admin.STEvE.SiGNED. 2026082006 3600 900 604800 86400
+  [.]    RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]  MX: NODATA
+  [.]    SOA: ns.steve.signed. admin.steve.signed. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC3: DV6FFVHF3NSMKC551J0DUV9S79HI5E1S.steve.signed. 1 0 0 - P4227S8B42G6ABG5B9NN81L19M2A1F6U NS SOA RRSIG DNSKEY NSEC3PARAM
+  [.]        RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]  TXT: NODATA
+  [.]    SOA: ns.steve.signed. admin.steve.signed. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC3: DV6FFVHF3NSMKC551J0DUV9S79HI5E1S.steve.signed. 1 0 0 - P4227S8B42G6ABG5B9NN81L19M2A1F6U NS SOA RRSIG DNSKEY NSEC3PARAM
+  [.]        RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]  AAAA: NODATA
+  [.]    SOA: ns.steve.signed. admin.steve.signed. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC3: DV6FFVHF3NSMKC551J0DUV9S79HI5E1S.steve.signed. 1 0 0 - P4227S8B42G6ABG5B9NN81L19M2A1F6U NS SOA RRSIG DNSKEY NSEC3PARAM
+  [.]        RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+bw1epjsiyz.steve.signed
+  [.]  A: NXDOMAIN
+  [.]    SOA: ns.steve.signed. admin.steve.signed. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC3: S1IDJ6BB34J8FQQG116O8U97CIO9E9GA.steve.signed. 1 0 0 - DV6FFVHF3NSMKC551J0DUV9S79HI5E1S A RRSIG
+  [.]        RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]
+  [.]      NSEC3: DV6FFVHF3NSMKC551J0DUV9S79HI5E1S.steve.signed. 1 0 0 - P4227S8B42G6ABG5B9NN81L19M2A1F6U NS SOA RRSIG DNSKEY NSEC3PARAM
+  [.]        RRSIG: steve.signed/13/29849 (2026-12-01 - 2026-12-15) [.]

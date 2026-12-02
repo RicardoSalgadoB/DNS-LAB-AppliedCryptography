@@ -179,6 +179,17 @@ services:
     networks: { dnsnet: { ipv4_address: 172.30.0.210 } }
     profiles: ["tools"]
 
+  dnssec-viz:
+    build: ./dnssec-viz
+    environment:
+      RESOLVER: 172.30.0.100          # tu resolver del laboratorio
+      FORMAT: png                     # png | svg | pdf
+      TRUST_FROM_RESOLVER: "1"        # raíz propia -> ancla desde el resolver
+    volumes:
+      - ./dnssec-viz/out:/out
+    networks: { dnsnet: { ipv4_address: 172.30.0.210 } }
+    profiles: ["tools"]
+
 networks:
   dnsnet:
     driver: bridge

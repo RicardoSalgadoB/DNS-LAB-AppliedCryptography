@@ -1,0 +1,26 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+unsigned [-] [-]
+  [.]  DS: NODATA
+  [.]    SOA: ns.root. admin.root. 2026081611 3600 900 604800 86400
+  [.]      RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: unsigned. . NS RRSIG NSEC
+  [.]        RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+wajid.unsigned [-] [-]
+  [-]  A: NODATA
+  [-]    SOA: ns.wajid.unsigned. admin.wajid.unsigned. 2026082001 3600 900 604800 86400
+  [-]  NS: ns.wajid.unsigned.
+  [-]  CNAME: NODATA
+  [-]    SOA: ns.wajid.unsigned. admin.wajid.unsigned. 2026082001 3600 900 604800 86400
+  [-]  SOA: ns.WAJid.unSiGNEd. admin.WAJid.unSiGNEd. 2026082001 3600 900 604800 86400
+  [-]  MX: NODATA
+  [-]    SOA: ns.wajid.unsigned. admin.wajid.unsigned. 2026082001 3600 900 604800 86400
+  [-]  TXT: NODATA
+  [-]    SOA: ns.wajid.unsigned. admin.wajid.unsigned. 2026082001 3600 900 604800 86400
+  [-]  AAAA: NODATA
+  [-]    SOA: ns.wajid.unsigned. admin.wajid.unsigned. 2026082001 3600 900 604800 86400
+36y1smdhgx.wajid.unsigned
+  [-]  A: NXDOMAIN
+  [-]    SOA: ns.wajid.unsigned. admin.wajid.unsigned. 2026082001 3600 900 604800 86400

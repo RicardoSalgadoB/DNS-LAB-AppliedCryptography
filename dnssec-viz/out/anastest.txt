@@ -1,0 +1,58 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+test [!] [!!]
+  E:NO_SEP
+  [.]  DS: 13/16726/2 [-]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [!]  DNSKEY: INVALID_RCODE:SERVFAIL
+anas.test [!] [-]
+  [!]  DS: NODATA
+  [!]    SOA: ns.test. admin.test. 2026082008 3600 900 604800 86400
+  [-]      RRSIG: test/13/16726 (2026-12-02 - 2026-12-16) [-]
+  [!]    PROOF:  [.]
+  [!]      NSEC: anas.test. ns.test. NS RRSIG NSEC
+  [-]        RRSIG: test/13/22983 (2026-12-01 - 2026-12-14) [-]
+  [!]  DNSKEY: 13/40051/257 [.]
+  [!]    RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]  A: NODATA
+  [!]    SOA: ns.anas.signed. admin.anas.signed. 2026082005 3600 900 604800 86400
+  [!]      RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]    PROOF:  [.]
+  [!]      NSEC: anas.test. ns.anas.test. NS SOA RRSIG NSEC DNSKEY CDS CDNSKEY
+  [!]        RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]  NS: ns.anas.signed.
+  [!]    RRSIG: anas.test/13/40051 (2026-12-01 - 2026-12-14) [.]
+  [!]  CNAME: NODATA
+  [!]    SOA: ns.anas.signed. admin.anas.signed. 2026082005 3600 900 604800 86400
+  [!]      RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]    PROOF:  [.]
+  [!]      NSEC: anas.test. ns.anas.test. NS SOA RRSIG NSEC DNSKEY CDS CDNSKEY
+  [!]        RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]  SOA: ns.anas.signed. admin.anas.signed. 2026082005 3600 900 604800 86400
+  [!]    RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]  MX: NODATA
+  [!]    SOA: ns.anas.signed. admin.anas.signed. 2026082005 3600 900 604800 86400
+  [!]      RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]    PROOF:  [.]
+  [!]      NSEC: anas.test. ns.anas.test. NS SOA RRSIG NSEC DNSKEY CDS CDNSKEY
+  [!]        RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]  TXT: NODATA
+  [!]    SOA: ns.anas.signed. admin.anas.signed. 2026082005 3600 900 604800 86400
+  [!]      RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]    PROOF:  [.]
+  [!]      NSEC: anas.test. ns.anas.test. NS SOA RRSIG NSEC DNSKEY CDS CDNSKEY
+  [!]        RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]  AAAA: NODATA
+  [!]    SOA: ns.anas.signed. admin.anas.signed. 2026082005 3600 900 604800 86400
+  [!]      RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]    PROOF:  [.]
+  [!]      NSEC: anas.test. ns.anas.test. NS SOA RRSIG NSEC DNSKEY CDS CDNSKEY
+  [!]        RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+lm7g53fau1.anas.test
+  [!]  A: NXDOMAIN
+  [!]    SOA: ns.anas.signed. admin.anas.signed. 2026082005 3600 900 604800 86400
+  [!]      RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]
+  [!]    PROOF:  [.]
+  [!]      NSEC: anas.test. ns.anas.test. NS SOA RRSIG NSEC DNSKEY CDS CDNSKEY
+  [!]        RRSIG: anas.test/13/40051 (2026-12-02 - 2026-12-16) [.]

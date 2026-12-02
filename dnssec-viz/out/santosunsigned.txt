@@ -1,0 +1,26 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+unsigned [-] [-]
+  [.]  DS: NODATA
+  [.]    SOA: ns.root. admin.root. 2026081611 3600 900 604800 86400
+  [.]      RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: unsigned. . NS RRSIG NSEC
+  [.]        RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+santos.unsigned [-] [-]
+  [-]  A: NODATA
+  [-]    SOA: ns.santos.unsigned. admin.santos.unsigned. 2026082001 3600 900 604800 86400
+  [-]  NS: ns.santos.unsigned.
+  [-]  CNAME: NODATA
+  [-]    SOA: ns.santos.unsigned. admin.santos.unsigned. 2026082001 3600 900 604800 86400
+  [-]  SOA: ns.SANTOS.UnsiGnEd. admin.SANTOS.UnsiGnEd. 2026082001 3600 900 604800 86400
+  [-]  MX: NODATA
+  [-]    SOA: ns.santos.unsigned. admin.santos.unsigned. 2026082001 3600 900 604800 86400
+  [-]  TXT: NODATA
+  [-]    SOA: ns.santos.unsigned. admin.santos.unsigned. 2026082001 3600 900 604800 86400
+  [-]  AAAA: NODATA
+  [-]    SOA: ns.santos.unsigned. admin.santos.unsigned. 2026082001 3600 900 604800 86400
+t7943cokaz.santos.unsigned
+  [-]  A: NXDOMAIN
+  [-]    SOA: ns.santos.unsigned. admin.santos.unsigned. 2026082001 3600 900 604800 86400

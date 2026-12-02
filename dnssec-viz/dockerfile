@@ -1,0 +1,12 @@
+FROM debian:bookworm-slim
+
+# dnsviz: sondeo y gráficos | graphviz: renderiza el árbol | dnsutils: dig
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends dnsviz graphviz dnsutils ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+WORKDIR /out
+ENTRYPOINT ["entrypoint.sh"]

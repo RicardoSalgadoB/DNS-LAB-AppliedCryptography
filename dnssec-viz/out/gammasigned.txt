@@ -1,0 +1,30 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+signed [.] [.]
+  [.]  DS: 13/53831/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [.]  DNSKEY: 13/53831/257 [.]
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+gamma.signed [-] [-]
+  [.]  DS: NODATA
+  [.]    SOA: ns.signed. admin.signed. 2026082013 3600 900 604800 86400
+  [.]      RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: gamma.signed. mohd.signed. NS RRSIG NSEC
+  [.]        RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [-]  A: NODATA
+  [-]    SOA: ns.gamma.unsigned. admin.gamma.unsigned. 2026082001 3600 900 604800 86400
+  [-]  NS: ns.gamma.unsigned.
+  [-]  CNAME: NODATA
+  [-]    SOA: ns.gamma.unsigned. admin.gamma.unsigned. 2026082001 3600 900 604800 86400
+  [-]  SOA: ns.gamma.unsigned. admin.gamma.unsigned. 2026082001 3600 900 604800 86400
+  [-]  MX: NODATA
+  [-]    SOA: ns.gamma.unsigned. admin.gamma.unsigned. 2026082001 3600 900 604800 86400
+  [-]  TXT: NODATA
+  [-]    SOA: ns.gamma.unsigned. admin.gamma.unsigned. 2026082001 3600 900 604800 86400
+  [-]  AAAA: NODATA
+  [-]    SOA: ns.gamma.unsigned. admin.gamma.unsigned. 2026082001 3600 900 604800 86400
+jsh8l4cdy6.gamma.signed
+  [-]  A: NXDOMAIN
+  [-]    SOA: ns.gamma.unsigned. admin.gamma.unsigned. 2026082001 3600 900 604800 86400

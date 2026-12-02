@@ -1,0 +1,25 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+signed [.] [.]
+  [.]  DS: 13/53831/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [.]  DNSKEY: 13/53831/257 [.]
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]  NS: ns.signed.
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]  CNAME: NODATA
+  [.]    SOA: ns.signed. admin.signed. 2026082013 3600 900 604800 86400
+  [.]      RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: signed. alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]  SOA: ns.SIGnED. admin.SIGnED. 2026082013 3600 900 604800 86400
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+9eok0ibmwz.signed
+  [.]  A: NXDOMAIN
+  [.]    SOA: ns.signed. admin.signed. 2026082013 3600 900 604800 86400
+  [.]      RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: signed. alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]

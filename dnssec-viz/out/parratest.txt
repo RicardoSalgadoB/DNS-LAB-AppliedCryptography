@@ -1,0 +1,10 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+test [!] [!!]
+  E:NO_SEP
+  [.]  DS: 13/16726/2 [-]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [!]  DNSKEY: INVALID_RCODE:SERVFAIL
+parra.test
+  [!]  A: INVALID_RCODE:SERVFAIL

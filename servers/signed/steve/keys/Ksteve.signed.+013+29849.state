@@ -8,12 +8,12 @@ Generated: 20261201162417 (Tue Dec  1 16:24:17 2026)
 Published: 20261201162417 (Tue Dec  1 16:24:17 2026)
 Active: 20261201162417 (Tue Dec  1 16:24:17 2026)
 PublishCDS: 20261202172917 (Wed Dec  2 17:29:17 2026)
-DNSKEYChange: 20261201162417 (Tue Dec  1 16:24:17 2026)
-ZRRSIGChange: 20261201162417 (Tue Dec  1 16:24:17 2026)
-KRRSIGChange: 20261201162417 (Tue Dec  1 16:24:17 2026)
-DSChange: 20261201162417 (Tue Dec  1 16:24:17 2026)
-DNSKEYState: rumoured
-ZRRSIGState: rumoured
-KRRSIGState: rumoured
-DSState: hidden
+DNSKEYChange: 20261201183443 (Tue Dec  1 18:34:43 2026)
+ZRRSIGChange: 20261202172917 (Wed Dec  2 17:29:17 2026)
+KRRSIGChange: 20261201183443 (Tue Dec  1 18:34:43 2026)
+DSChange: 20261202172917 (Wed Dec  2 17:29:17 2026)
+DNSKEYState: omnipresent
+ZRRSIGState: omnipresent
+KRRSIGState: omnipresent
+DSState: rumoured
 GoalState: omnipresent

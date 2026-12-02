@@ -1,0 +1,16 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+test [!!] [!!]
+  E:SERVER_INVALID_RESPONSE_TCP
+  E:NO_SEP
+  [.]  DS: 13/16726/2 [-]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [!]  DNSKEY: INVALID_RCODE:SERVFAIL
+  [!]  NS: ns.signed.
+  [-]    RRSIG: test/13/22983 (2026-12-01 - 2026-12-14) [-]
+  [!]  CNAME: INVALID_RCODE:SERVFAIL
+  [!]  SOA: INVALID_RCODE:SERVFAIL
+  [!]  SOA: INVALID_RCODE:SERVFAIL
+guoenpfdk6.test
+  [!]  A: INVALID_RCODE:SERVFAIL

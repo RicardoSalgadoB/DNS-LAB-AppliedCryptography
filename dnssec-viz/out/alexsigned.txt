@@ -1,0 +1,54 @@
+. [.]
+  [.]  DNSKEY: 13/10582/257 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+signed [.] [.]
+  [.]  DS: 13/53831/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
+  [.]  DNSKEY: 13/53831/257 [.]
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+alex.signed [.] [.]
+  [.]  DS: 13/43850/2 [.]
+  [.]    RRSIG: signed/13/53831 (2026-12-01 - 2026-12-15) [.]
+  [.]  DNSKEY: 13/43850/257 [.]
+  [.]    RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]  A: NODATA
+  [.]    SOA: ns.alex.signed. admin.alex.signed. 2026082004 3600 900 604800 86400
+  [.]      RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: alex.signed. ns.alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]  NS: ns.alex.signed.
+  [.]    RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]  CNAME: NODATA
+  [.]    SOA: ns.alex.signed. admin.alex.signed. 2026082004 3600 900 604800 86400
+  [.]      RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: alex.signed. ns.alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]  SOA: ns.ALEX.sIGned. admin.ALEX.sIGned. 2026082004 3600 900 604800 86400
+  [.]    RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]  MX: NODATA
+  [.]    SOA: ns.alex.signed. admin.alex.signed. 2026082004 3600 900 604800 86400
+  [.]      RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: alex.signed. ns.alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]  TXT: NODATA
+  [.]    SOA: ns.alex.signed. admin.alex.signed. 2026082004 3600 900 604800 86400
+  [.]      RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: alex.signed. ns.alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]  AAAA: NODATA
+  [.]    SOA: ns.alex.signed. admin.alex.signed. 2026082004 3600 900 604800 86400
+  [.]      RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: alex.signed. ns.alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+eqi6yv21tl.alex.signed
+  [.]  A: NXDOMAIN
+  [.]    SOA: ns.alex.signed. admin.alex.signed. 2026082004 3600 900 604800 86400
+  [.]      RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: alex.signed. ns.alex.signed. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: alex.signed/13/43850 (2026-12-01 - 2026-12-15) [.]
