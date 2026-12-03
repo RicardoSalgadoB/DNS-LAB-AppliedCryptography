@@ -25,6 +25,9 @@ Uso:
     python dnssec_audit.py ejemplo.com
     python dnssec_audit.py ejemplo.com --resolver 9.9.9.9
     python dnssec_audit.py ejemplo.com -r system --tcp --json
+    python dnssec_audit.py a.signed b.signed -r 172.30.0.100       # varios targets
+    python dnssec_audit.py --targets @targets.txt -r 172.30.0.100  # targets desde archivo
+    python dnssec_audit.py --targets @targets.txt --metrics-json m.json --metrics-txt m.txt
 
 Códigos de salida:  0 = sin hallazgos | 1 = solo advertencias |
                     2 = hay fallos    | 3 = error operativo (red, etc.)
@@ -35,10 +38,12 @@ AVISO: el zone walking solo emite consultas DNS públicas normales, pero
 
 import argparse
 import json
+import statistics
 import secrets
 import socket
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timezone
 
 import dns.dnssec
@@ -63,9 +68,7 @@ RT = dns.rdatatype  # alias corto
 # Verificar siempre contra https://data.iana.org/root-anchors/root-anchors.xml
 # Se pueden añadir/reemplazar con --trust-anchor "TAG ALG DIGESTTYPE DIGEST".
 ROOT_TRUST_ANCHORS = [
-    "20326 8 2 E06D44B80B8F1D39A95C0B0D7C65D08458E880409BBC683457104237C7F8EC8D",  # KSK-2017
-    "38696 8 2 683D2D0ACB8C9B712A1948B27F741219298D0A450D612C483AF444A4C0FB2B16",  # KSK-2024
-    "10582 13 2 98DC4D7C51A63BD2C349209CD6FA62E3E8FC8BEED27BA9AF28FEDC1770FECC89", # DNS-Lab root
+    "10582 13 2 98DC4D7C51A63BD2C349209CD6FA62E3E8FC8BEED27BA9AF28FEDC1770FECC89",
 ]
 
 # Política de algoritmos DNSSEC según RFC 8624 (número -> (nombre, categoría)).
@@ -166,6 +169,10 @@ class DnsClient:
         self.use_tcp = use_tcp
         self.retries = retries
         self._cache = {}
+        # Métricas de rendimiento
+        self.network_queries = 0   # consultas realmente enviadas a la red
+        self.cache_hits = 0        # consultas resueltas desde la caché local
+        self.latencies = []        # latencia (ms) de cada consulta exitosa
 
     @staticmethod
     def _resolve_server(resolver):
@@ -180,12 +187,15 @@ class DnsClient:
     def query(self, qname, rdtype):
         key = (qname.to_text(), int(rdtype))
         if key in self._cache:
+            self.cache_hits += 1
             return self._cache[key]
         msg = dns.message.make_query(qname, rdtype, want_dnssec=True,
                                      use_edns=0, payload=1232)
         msg.flags |= dns.flags.CD
         last = None
         for _ in range(self.retries + 1):
+            t0 = time.perf_counter()
+            self.network_queries += 1
             try:
                 if self.use_tcp:
                     resp = dns.query.tcp(msg, self.server, timeout=self.timeout, port=self.port)
@@ -193,6 +203,7 @@ class DnsClient:
                     # UDP y, si la respuesta se trunca, reintenta por TCP
                     resp, _ = dns.query.udp_with_fallback(msg, self.server,
                                                           timeout=self.timeout, port=self.port)
+                self.latencies.append((time.perf_counter() - t0) * 1000)
                 self._cache[key] = resp
                 return resp
             except (dns.exception.DNSException, OSError) as e:
@@ -387,6 +398,7 @@ def check_chain(client, target, anchors, now, rep, data):
                 why = "; ".join(f"tag {r['key_tag']}: {r.get('error', r['time'])}" for r in res)
                 rep.fail(f"Firma del RRset DS de {zt} NO válida ({why}).", 2)
                 links.append({"zone": zt, "result": "firma DS inválida"})
+                zones.append({"name": z, "dnskey": dk, "sigs": dk_sigs, "secure": False})
                 continue
 
         # (b) ¿Algún DS coincide con una clave DNSKEY del hijo?
@@ -415,6 +427,7 @@ def check_chain(client, target, anchors, now, rep, data):
             status = "ROTA"
             rep.fail(f"Ningún DS de {zt} valida contra sus DNSKEY: cadena rota.", 2)
             links.append({"zone": zt, "result": "DS no coincide"})
+            zones.append({"name": z, "dnskey": dk, "sigs": dk_sigs, "secure": False})
             continue
 
         # (c) El DNSKEY RRset del hijo debe estar firmado por una clave referida por el DS
@@ -422,6 +435,7 @@ def check_chain(client, target, anchors, now, rep, data):
             status = "ROTA"
             rep.fail(f"El DNSKEY RRset de {zt} no tiene RRSIG.", 2)
             links.append({"zone": zt, "result": "DNSKEY sin RRSIG"})
+            zones.append({"name": z, "dnskey": dk, "sigs": dk_sigs, "secure": False})
             continue
         res = verify_rrset(dk, dk_sigs, dk, now)
         good = [r for r in res if r["valid"] and r["key_tag"] in matched_tags]
@@ -449,8 +463,32 @@ def check_chain(client, target, anchors, now, rep, data):
     else:
         rep.fail("Cadena ROTA: la validación DNSSEC fallaría (SERVFAIL en resolvers validantes).", 1)
 
+    # Detalle por zona (insumo del módulo de métricas y del futuro informe de consistencia)
+    details = []
+    for z in zones:
+        ds_present, ds_types = None, []
+        if z["name"] == dns.name.root:
+            ds_present = True  # la raíz se ancla localmente
+        else:
+            try:
+                dsr, _, _ = fetch(client, z["name"], RT.DS)   # normalmente ya está en caché
+                ds_present = dsr is not None
+                ds_types = sorted({int(d.digest_type) for d in dsr}) if dsr else []
+            except QueryError:
+                pass
+        keys = []
+        for k in z["dnskey"]:
+            nm, pol = alg_info(k.algorithm)
+            keys.append({"keytag": dns.dnssec.key_id(k), "role": key_role(k),
+                         "algorithm": int(k.algorithm), "algorithm_name": nm,
+                         "policy": pol, "bits": key_size(k)})
+        details.append({"zone": z["name"].to_text(), "depth": len(z["name"].labels) - 1,
+                        "secure": z["secure"], "ds_in_parent": ds_present,
+                        "ds_digest_types": ds_types, "keys": keys})
+
     data["chain"] = {"status": status, "links": links,
-                     "zones": [z["name"].to_text() for z in zones]}
+                     "zones": [z["name"].to_text() for z in zones],
+                     "zone_details": details}
     return status, zones
 
 
@@ -540,7 +578,7 @@ def analyze_dnskeys(zone, dnskeys, signed, secure, rep, data):
         else:
             use = "sin uso observado (¿clave en reserva / pre-publicada?)"
 
-        out.append({"keytag": tag, "role": role, "flags": k.flags, "protocol": k.protocol,
+        out.append({"zone": zone.to_text(), "keytag": tag, "role": role, "flags": k.flags, "protocol": k.protocol,
                     "algorithm": int(k.algorithm), "algorithm_name": name, "policy": policy,
                     "bits": size, "state": state, "usage": use,
                     "signs": sorted(signed_types)})
@@ -676,7 +714,7 @@ def analyze_denial(client, zone, dnskeys, now, rep, data):
         mode = "NINGUNO"
         rep.warn("No se obtuvieron pruebas NSEC/NSEC3 (¿zona sin firmar, o resolver que las omite?).")
 
-    info = {"mode": mode, "probe_rcode": rcode}
+    info = {"zone": zone.to_text(), "mode": mode, "probe_rcode": rcode}
 
     # ---- Parámetros NSEC3 ----
     if mode == "NSEC3":
@@ -726,7 +764,7 @@ def walk_zone(client, zone, mode, limit, rep, data):
     """
     rep.section(f"5. ZONE WALKING en {zone.to_text()}")
     found = []
-    result = {"mode": mode, "enumerated": False, "names": []}
+    result = {"zone": zone.to_text(), "mode": mode, "enumerated": False, "names": []}
 
     if mode == "NSEC3":
         # Demostrar que NSEC en claro NO está disponible y mostrar qué se filtra.
@@ -787,13 +825,245 @@ def walk_zone(client, zone, mode, limit, rep, data):
 
 
 # ---------------------------------------------------------------------------
+# Auditoría de UN target (devuelve su resultado estructurado)
+# ---------------------------------------------------------------------------
+def audit_target(client, target_str, anchors, now, args):
+    """
+    Ejecuta las 5 verificaciones sobre un target y devuelve un dict con:
+      data (resultados estructurados), counts (OK/WARN/FAIL), findings,
+      error (None o mensaje), elapsed_s, network_queries, exit_code.
+    Un error operativo en un target NO detiene la auditoría de los demás.
+    """
+    rep = Reporter(json_mode=args.json, color=not args.no_color)
+    data = {}
+    t0, q0 = time.perf_counter(), client.network_queries
+    error = None
+    try:
+        target = dns.name.from_text(target_str)
+        if not args.json:
+            print(f"Objetivo : {target.to_text()}")
+            print(f"Fecha    : {fmt_ts(now)}")
+
+        # 4. Cadena DS (primero: define qué zona se analiza en detalle)
+        status, zones = check_chain(client, target, anchors, now, rep, data)
+
+        if zones:
+            z = zones[-1]                       # zona más profunda con DNSKEY
+            zone, dnskeys = z["name"], z["dnskey"]
+            signed = collect_signed(client, zone, target, dnskeys, now)
+            analyze_dnskeys(zone, dnskeys, signed, z["secure"], rep, data)   # 1
+            analyze_rrsigs(zone, signed, dnskeys, now, rep, data)            # 2
+            mode = analyze_denial(client, zone, dnskeys, now, rep, data)     # 3
+            if not args.no_walk:
+                walk_zone(client, zone, mode, args.walk_limit, rep, data)    # 5
+            try:  # ¿el resolver validó? (bit AD)
+                _, _, r = fetch(client, target, RT.A)
+                ad = bool(r.flags & dns.flags.AD)
+                data["resolver_ad_bit"] = ad
+                rep.section("INFO ADICIONAL")
+                rep.info(f"Bit AD del resolver para {target.to_text()} A: {'activo' if ad else 'inactivo'}.")
+            except QueryError:
+                pass
+        else:
+            rep.warn("Sin zonas firmadas, se omiten las secciones 1, 2, 3 y 5.")
+    except (QueryError, dns.exception.DNSException) as e:
+        error = str(e)
+        print(f"ERROR [{target_str}]: {error}", file=sys.stderr)
+
+    code = 3 if error else (2 if rep.counts["FAIL"] else (1 if rep.counts["WARN"] else 0))
+    if not args.json and not error:
+        rep.section("RESUMEN")
+        rep.plain(f"Cadena de confianza: {data.get('chain', {}).get('status')}", 1)
+        rep.plain(f"OK={rep.counts['OK']}  WARN={rep.counts['WARN']}  FAIL={rep.counts['FAIL']}", 1)
+    return {"target": target_str, "data": data, "counts": dict(rep.counts),
+            "findings": rep.findings, "error": error, "exit_code": code,
+            "elapsed_s": round(time.perf_counter() - t0, 3),
+            "network_queries": client.network_queries - q0}
+
+
+# ---------------------------------------------------------------------------
+# Módulo de MÉTRICAS
+# ---------------------------------------------------------------------------
+def _pct(a, b):
+    return round(100.0 * a / b, 1) if b else None
+
+
+def _stats(vals, nd=2):
+    """min / media / mediana / max de una lista numérica (None si está vacía)."""
+    if not vals:
+        return None
+    return {"min": round(min(vals), nd), "media": round(statistics.mean(vals), nd),
+            "mediana": round(statistics.median(vals), nd), "max": round(max(vals), nd)}
+
+
+def compute_metrics(results, client, now):
+    """
+    Deriva métricas agregadas de los resultados de todos los targets.
+    Las zonas se DEDUPLICAN por nombre (la raíz y los padres compartidos se
+    cuentan una sola vez aunque aparezcan en varias cadenas).
+    """
+    ok = [r for r in results if not r["error"]]
+    chains = [r["data"]["chain"] for r in ok if "chain" in r["data"]]
+    m = {}
+
+    # --- Objetivos y estado de la cadena ---
+    cc = Counter(c["status"] for c in chains)
+    m["objetivos"] = {
+        "total": len(results), "con_error_operativo": len(results) - len(ok),
+        "cadena_segura": cc.get("SEGURA", 0), "cadena_insegura": cc.get("INSEGURA", 0),
+        "cadena_rota": cc.get("ROTA", 0),
+        "pct_cadena_segura": _pct(cc.get("SEGURA", 0), len(chains)),
+        "profundidad_cadena": _stats([len(c["zones"]) for c in chains], 1),
+    }
+
+    # --- Zonas y delegaciones (únicas) ---
+    zones, unsigned = {}, set()
+    for c in chains:
+        for zd in c.get("zone_details", []):
+            zones.setdefault(zd["zone"], zd)
+        for l in c.get("links", []):
+            if l["result"] == "insegura (sin DS)":       # corte de zona sin DS ni DNSKEY
+                unsigned.add(l["zone"])
+    nonroot = [z for z in zones.values() if z["zone"] != "."]
+    with_ds = [z for z in nonroot if z["ds_in_parent"] is True]
+    deleg_total = len(nonroot) + len(unsigned)
+    digs = Counter(t for z in nonroot for t in z["ds_digest_types"])
+    m["zonas_y_delegaciones"] = {
+        "zonas_firmadas_unicas": len(zones),
+        "zonas_con_cadena_segura": sum(1 for z in zones.values() if z["secure"]),
+        "delegaciones_totales": deleg_total,
+        "delegaciones_con_DS": len(with_ds),
+        "delegaciones_sin_DS": deleg_total - len(with_ds),
+        "pct_delegaciones_con_DS": _pct(len(with_ds), deleg_total),
+        "zonas_hijas_sin_firmar": sorted(unsigned),
+        "zonas_firmadas_sin_DS_en_padre": sorted(z["zone"] for z in nonroot if z["ds_in_parent"] is False),
+        "digest_types_DS": {f"{k} ({'SHA-1' if k == 1 else 'SHA-256' if k == 2 else 'SHA-384' if k == 4 else '?'})": v
+                            for k, v in sorted(digs.items())},
+    }
+
+    # --- DNSKEY: algoritmos, tamaños, roles, estados ---
+    keys = [k for z in zones.values() for k in z["keys"]]
+    bits = {}
+    for k in keys:
+        if k["bits"]:
+            bits.setdefault(k["algorithm_name"], []).append(k["bits"])
+    states = {}
+    for r in ok:
+        for k in r["data"].get("dnskeys", []):
+            states[(k["zone"], k["keytag"])] = k["state"]
+    m["dnskey"] = {
+        "total_claves": len(keys),
+        "roles": dict(Counter(k["role"] for k in keys)),
+        "algoritmos": dict(Counter(k["algorithm_name"] for k in keys)),
+        "politica_RFC8624": dict(Counter(k["policy"] for k in keys)),
+        "bits_por_algoritmo": {a: _stats(v, 0) for a, v in bits.items()},
+        "estado_claves_zona_analizada": dict(Counter(states.values())),
+    }
+
+    # --- RRSIG ---
+    sigs = {}
+    for r in ok:
+        for s in r["data"].get("rrsigs", []):
+            sigs[(s["owner"], s["rrtype"], s["key_tag"], s["inception"], s["expiration"])] = s
+    sl = list(sigs.values())
+    valid = [s for s in sl if s["valid"]]
+    m["rrsig"] = {
+        "total_firmas": len(sl),
+        "validas": len(valid),
+        "expiradas": sum(1 for s in sl if s["time"] == "expired"),
+        "aun_no_validas": sum(1 for s in sl if s["time"] == "not_yet_valid"),
+        "fallo_criptografico": sum(1 for s in sl if not s["crypto_ok"]),
+        "pct_validas": _pct(len(valid), len(sl)),
+        "vigencia_restante_dias_validas": _stats([(s["expiration"] - now) / 86400 for s in valid]),
+        "duracion_total_firma_dias": _stats([(s["expiration"] - s["inception"]) / 86400 for s in sl]),
+        "expiran_en_menos_de_%dd" % SOON_DAYS: sum(1 for s in valid if (s["expiration"] - now) / 86400 < SOON_DAYS),
+    }
+
+    # --- Denegación autenticada (NSEC/NSEC3) y zone walking, por zona ---
+    den = {r["data"]["denial"]["zone"]: r["data"]["denial"] for r in ok if "denial" in r["data"]}
+    walks = {r["data"]["walk"]["zone"]: r["data"]["walk"] for r in ok if "walk" in r["data"]}
+    n3 = [d for d in den.values() if d["mode"] == "NSEC3"]
+    m["denegacion"] = {
+        "zonas_por_mecanismo": dict(Counter(d["mode"] for d in den.values())),
+        "nsec3_iteraciones": _stats([d.get("nsec3_iterations", 0) for d in n3], 0),
+        "nsec3_con_iteraciones_0": sum(1 for d in n3 if d.get("nsec3_iterations") == 0),
+        "nsec3_sin_salt": sum(1 for d in n3 if d.get("nsec3_salt") == "-"),
+        "nsec3_con_optout": sum(1 for d in n3 if d.get("nsec3_optout")),
+        "zonas_probadas_zone_walking": sum(1 for w in walks.values() if w["mode"] in ("NSEC", "NSEC3")),
+        "zonas_enumerables_NSEC": sorted(z for z, w in walks.items() if w["mode"] == "NSEC" and w.get("enumerated")),
+        "zonas_mitigadas_NSEC3": sorted(z for z, w in walks.items() if w["mode"] == "NSEC3"),
+        "nombres_enumerados_total": sum(len(w["names"]) for w in walks.values()),
+    }
+
+    # --- Hallazgos y rendimiento ---
+    tot = Counter()
+    for r in results:
+        tot.update(r["counts"])
+    lat = client.latencies
+    p95 = sorted(lat)[int(0.95 * (len(lat) - 1))] if lat else None
+    m["hallazgos"] = {"OK": tot["OK"], "WARN": tot["WARN"], "FAIL": tot["FAIL"]}
+    m["rendimiento"] = {
+        "tiempo_total_s": round(sum(r["elapsed_s"] for r in results), 2),
+        "consultas_de_red": client.network_queries, "aciertos_de_cache": client.cache_hits,
+        "latencia_ms": ({"media": round(statistics.mean(lat), 1), "mediana": round(statistics.median(lat), 1),
+                         "p95": round(p95, 1), "max": round(max(lat), 1)} if lat else None),
+    }
+
+    # --- Tabla por target ---
+    m["por_target"] = [{
+        "target": r["target"],
+        "cadena": r["data"].get("chain", {}).get("status", "ERROR" if r["error"] else "-"),
+        "zona_final": (r["data"].get("chain", {}).get("zones") or ["-"])[-1],
+        "profundidad": len(r["data"].get("chain", {}).get("zones", [])),
+        "OK": r["counts"]["OK"], "WARN": r["counts"]["WARN"], "FAIL": r["counts"]["FAIL"],
+        "consultas_red": r["network_queries"], "tiempo_s": r["elapsed_s"],
+    } for r in results]
+    return m
+
+
+def render_metrics_text(m):
+    """Convierte el dict de métricas en una tabla de texto legible."""
+    lines = []
+
+    def fmt(v):
+        if isinstance(v, dict):
+            return ", ".join(f"{k}={fmt(x)}" for k, x in v.items()) or "-"
+        if isinstance(v, list):
+            return ", ".join(map(str, v)) or "-"
+        return "-" if v is None else str(v)
+
+    # Tabla por target
+    cols = ["target", "cadena", "zona_final", "profundidad", "OK", "WARN", "FAIL", "consultas_red", "tiempo_s"]
+    rows = [[str(r[c]) for c in cols] for r in m["por_target"]]
+    widths = [max(len(c), *(len(x[i]) for x in rows)) for i, c in enumerate(cols)]
+    lines.append("=== MÉTRICAS: RESULTADO POR TARGET ===")
+    lines.append("  " + "  ".join(c.upper().ljust(w) for c, w in zip(cols, widths)))
+    lines.append("  " + "  ".join("-" * w for w in widths))
+    for x in rows:
+        lines.append("  " + "  ".join(v.ljust(w) for v, w in zip(x, widths)))
+
+    titles = {"objetivos": "OBJETIVOS Y CADENA", "zonas_y_delegaciones": "ZONAS Y DELEGACIONES (DS)",
+              "dnskey": "DNSKEY", "rrsig": "RRSIG", "denegacion": "NSEC / NSEC3 / ZONE WALKING",
+              "hallazgos": "HALLAZGOS", "rendimiento": "RENDIMIENTO"}
+    for key, title in titles.items():
+        rows = list(m[key].items())
+        w = max(len(k) for k, _ in rows)
+        lines.append(f"\n=== MÉTRICAS: {title} ===")
+        for k, v in rows:
+            lines.append(f"  {k:<{w}} : {fmt(v)}")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
 # Programa principal
 # ---------------------------------------------------------------------------
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Auditoría DNSSEC: DNSKEY, RRSIG, NSEC/NSEC3, cadena DS y zone walking.",
+        description="Auditoría DNSSEC: DNSKEY, RRSIG, NSEC/NSEC3, cadena DS, zone walking y métricas.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    p.add_argument("target", help="dominio o host a auditar (p. ej. ejemplo.com)")
+    p.add_argument("target", nargs="*", help="dominio(s) o host(s) a auditar (p. ej. ejemplo.com)")
+    p.add_argument("--targets", nargs="+", metavar="DOM|@ARCHIVO",
+                   help="más targets; un elemento '@archivo' lee un dominio por línea ('#' = comentario)")
     p.add_argument("-r", "--resolver", default="1.1.1.1",
                    help="recursive resolver (IP, hostname o 'system' para /etc/resolv.conf)")
     p.add_argument("-p", "--port", type=int, default=53, help="puerto del resolver")
@@ -803,73 +1073,87 @@ def parse_args():
     p.add_argument("--no-walk", action="store_true", help="omitir la prueba de zone walking")
     p.add_argument("--trust-anchor", action="append", metavar="'TAG ALG DIGTYPE DIGEST'",
                    help="trust anchor de la raíz en formato DS (repetible); reemplaza los por defecto")
-    p.add_argument("--json", action="store_true", help="salida en JSON")
+    p.add_argument("--metrics-json", metavar="ARCHIVO", help="escribe las métricas agregadas en JSON")
+    p.add_argument("--metrics-txt", metavar="ARCHIVO", help="escribe las métricas agregadas como tabla de texto")
+    p.add_argument("--json", action="store_true", help="salida completa en JSON (resultados + métricas)")
     p.add_argument("--no-color", action="store_true", help="desactivar colores")
     return p.parse_args()
 
 
+def collect_targets(args):
+    """Une los targets posicionales, los de --targets y los leídos de '@archivo' (sin duplicados)."""
+    raw = list(args.target or []) + list(args.targets or [])
+    out = []
+    for item in raw:
+        if item.startswith("@"):
+            with open(item[1:], encoding="utf-8") as f:
+                for line in f:
+                    line = line.split("#")[0].strip()
+                    if line:
+                        out.append(line)
+        else:
+            out.append(item)
+    return list(dict.fromkeys(out))  # elimina duplicados conservando el orden
+
+
 def main():
     args = parse_args()
-    rep = Reporter(json_mode=args.json, color=not args.no_color)
-    data = {"target": args.target, "resolver": args.resolver}
-    now = int(time.time())
+    try:
+        targets = collect_targets(args)
+    except OSError as e:
+        print(f"ERROR leyendo el archivo de targets: {e}", file=sys.stderr)
+        sys.exit(3)
+    if not targets:
+        print("ERROR: indique al menos un target (posicional, --targets o @archivo).", file=sys.stderr)
+        sys.exit(3)
 
     try:
-        target = dns.name.from_text(args.target)
-        client = DnsClient(args.resolver, args.port, args.timeout, args.tcp)
+        client = DnsClient(args.resolver, args.port, args.timeout, args.tcp)  # caché compartida entre targets
         anchors = [dns.rdata.from_text(dns.rdataclass.IN, RT.DS, a)
                    for a in (args.trust_anchor or ROOT_TRUST_ANCHORS)]
-
-        if not args.json:
-            print(f"Objetivo : {target.to_text()}")
-            print(f"Resolver : {client.server}:{client.port} ({'TCP' if args.tcp else 'UDP'})")
-            print(f"Fecha    : {fmt_ts(now)}")
-
-        # --- 4. Cadena DS (primero, para saber qué zona analizar) ---
-        status, zones = check_chain(client, target, anchors, now, rep, data)
-
-        if zones:
-            # Zona objetivo = la más profunda con DNSKEY
-            z = zones[-1]
-            zone, dnskeys = z["name"], z["dnskey"]
-
-            signed = collect_signed(client, zone, target, dnskeys, now)
-            analyze_dnskeys(zone, dnskeys, signed, z["secure"], rep, data)   # 1
-            analyze_rrsigs(zone, signed, dnskeys, now, rep, data)            # 2
-            mode = analyze_denial(client, zone, dnskeys, now, rep, data)     # 3
-            if not args.no_walk:
-                walk_zone(client, zone, mode, args.walk_limit, rep, data)    # 5
-
-            # Información adicional: ¿el resolver validó (bit AD)?
-            try:
-                _, _, r = fetch(client, target, RT.A)
-                ad = bool(r.flags & dns.flags.AD)
-                rep.section("INFO ADICIONAL")
-                rep.info(f"Bit AD del resolver para {target.to_text()} A: {'activo' if ad else 'inactivo'} "
-                         f"(el resolver {'validó' if ad else 'no validó / no reporta validación de'} la respuesta).")
-            except QueryError:
-                pass
-        else:
-            rep.warn("Sin zonas firmadas, se omiten las secciones 1, 2, 3 y 5.")
-
-    except QueryError as e:
+    except (QueryError, dns.exception.DNSException) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(3)
-    except dns.exception.DNSException as e:
-        print(f"ERROR DNS: {e}", file=sys.stderr)
-        sys.exit(3)
 
-    # --- Resumen ---
-    exit_code = 2 if rep.counts["FAIL"] else (1 if rep.counts["WARN"] else 0)
-    data["summary"] = {**rep.counts, "chain": data.get("chain", {}).get("status"), "exit_code": exit_code}
+    now = int(time.time())
+    if not args.json:
+        print(f"Resolver : {client.server}:{client.port} ({'TCP' if args.tcp else 'UDP'})")
+        print(f"Targets  : {len(targets)} -> {', '.join(targets)}")
+
+    results = []
+    for t in targets:
+        if not args.json:
+            print("\n" + "#" * 70 + f"\n# TARGET: {t}\n" + "#" * 70)
+        results.append(audit_target(client, t, anchors, now, args))
+
+    # >>> HOOK ítems 1 y 4 (diseño inicial e informe de consistencia) <<<
+    # Aquí `results` ya contiene, por target, los resultados estructurados
+    # (r["data"]["chain"], ["dnskeys"], ["rrsigs"], ["denial"], ["walk"]).
+    # Ejemplo: consistency = check_consistency(design, results)
+
+    metrics = compute_metrics(results, client, now)
+    text = render_metrics_text(metrics)
+
     if args.json:
-        data["findings"] = rep.findings
-        print(json.dumps(data, indent=2, ensure_ascii=False, default=str))
+        out = {"resolver": client.server, "results": [
+            {"target": r["target"], "error": r["error"], "elapsed_s": r["elapsed_s"],
+             "network_queries": r["network_queries"], "summary": r["counts"],
+             **r["data"], "findings": r["findings"]} for r in results], "metrics": metrics}
+        print(json.dumps(out, indent=2, ensure_ascii=False, default=str))
     else:
-        rep.section("RESUMEN")
-        rep.plain(f"Cadena de confianza: {data['chain']['status']}", 1)
-        rep.plain(f"OK={rep.counts['OK']}  WARN={rep.counts['WARN']}  FAIL={rep.counts['FAIL']}", 1)
-    sys.exit(exit_code)
+        print("\n" + "#" * 70 + "\n# MÉTRICAS AGREGADAS\n" + "#" * 70 + "\n")
+        print(text)
+
+    if args.metrics_json:
+        with open(args.metrics_json, "w", encoding="utf-8") as f:
+            json.dump(metrics, f, indent=2, ensure_ascii=False, default=str)
+    if args.metrics_txt:
+        with open(args.metrics_txt, "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+    # Código de salida: el peor de todos los targets
+    codes = [r["exit_code"] for r in results]
+    sys.exit(3 if 3 in codes else max(codes))
 
 
 if __name__ == "__main__":
