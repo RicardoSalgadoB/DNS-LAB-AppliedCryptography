@@ -1,16 +1,27 @@
 . [.]
   [.]  DNSKEY: 13/10582/257 [.]
-  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
-test [!!] [!!]
-  E:SERVER_INVALID_RESPONSE_TCP
-  E:NO_SEP
-  [.]  DS: 13/16726/2 [-]
-  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
-  [!]  DNSKEY: INVALID_RCODE:SERVFAIL
-  [!]  NS: ns.signed.
-  [-]    RRSIG: test/13/22983 (2026-12-01 - 2026-12-14) [-]
-  [!]  CNAME: INVALID_RCODE:SERVFAIL
-  [!]  SOA: INVALID_RCODE:SERVFAIL
-  [!]  SOA: INVALID_RCODE:SERVFAIL
-guoenpfdk6.test
-  [!]  A: INVALID_RCODE:SERVFAIL
+  [.]    RRSIG: ./13/10582 (2026-12-04 - 2026-12-18) [.]
+test [.] [.]
+  [.]  DS: 13/28572/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-04 - 2026-12-18) [.]
+  [.]  DNSKEY: 13/28572/257 [.]
+  [.]    RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+  [.]  NS: ns.test.
+  [.]    RRSIG: test/13/28572 (2026-12-04 - 2026-12-17) [.]
+  [.]  CNAME: NODATA
+  [.]    SOA: ns.test. admin.test. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: test. anas.test. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+  [.]  SOA: ns.TEST. admin.TEST. 2026082006 3600 900 604800 86400
+  [.]    RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+lo01g6rah8.test
+  [.]  A: NXDOMAIN
+  [.]    SOA: ns.test. admin.test. 2026082006 3600 900 604800 86400
+  [.]      RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+  [.]    PROOF:  [.]
+  [.]      NSEC: test. anas.test. NS SOA RRSIG NSEC DNSKEY
+  [.]        RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+  [.]      NSEC: anas.test. ns.test. NS RRSIG NSEC
+  [.]        RRSIG: test/13/28572 (2026-12-04 - 2026-12-17) [.]

@@ -1,10 +1,71 @@
 . [.]
   [.]  DNSKEY: 13/10582/257 [.]
-  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
-test [!] [!!]
+  [.]    RRSIG: ./13/10582 (2026-12-04 - 2026-12-18) [.]
+test [.] [.]
+  [.]  DS: 13/28572/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-04 - 2026-12-18) [.]
+  [.]  DNSKEY: 13/28572/257 [.]
+  [.]    RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+parra.test [!] [!!]
   E:NO_SEP
-  [.]  DS: 13/16726/2 [-]
-  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
-  [!]  DNSKEY: INVALID_RCODE:SERVFAIL
-parra.test
-  [!]  A: INVALID_RCODE:SERVFAIL
+  E:MISSING_SEP_FOR_ALG
+  [.]  DS: 8/5001/2 [-]
+  [.]    RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+  [!!] DNSKEY: 13/5001/257 [.]
+        E:MISSING_RRSIG_FOR_ALG_DS
+  [!]    RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]  A: NODATA
+  [!!]   SOA: ns.parra.signed. admin.parra.signed. 2026082004 3600 900 604800 86400
+          E:MISSING_RRSIG_FOR_ALG_DS
+  [!]      RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]    PROOF:  [.]
+  [!!]     NSEC: parra.test. ns.parra.test. NS SOA RRSIG NSEC DNSKEY
+            E:MISSING_RRSIG_FOR_ALG_DS
+  [!]        RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!!] NS: ns.parra.signed.
+        E:MISSING_RRSIG_FOR_ALG_DS
+  [!]    RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-17) [.]
+  [!]  CNAME: NODATA
+  [!!]   SOA: ns.parra.signed. admin.parra.signed. 2026082004 3600 900 604800 86400
+          E:MISSING_RRSIG_FOR_ALG_DS
+  [!]      RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]    PROOF:  [.]
+  [!!]     NSEC: parra.test. ns.parra.test. NS SOA RRSIG NSEC DNSKEY
+            E:MISSING_RRSIG_FOR_ALG_DS
+  [!]        RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!!] SOA: ns.parra.signed. admin.parra.signed. 2026082004 3600 900 604800 86400
+        E:MISSING_RRSIG_FOR_ALG_DS
+  [!]    RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]  MX: NODATA
+  [!!]   SOA: ns.parra.signed. admin.parra.signed. 2026082004 3600 900 604800 86400
+          E:MISSING_RRSIG_FOR_ALG_DS
+  [!]      RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]    PROOF:  [.]
+  [!!]     NSEC: parra.test. ns.parra.test. NS SOA RRSIG NSEC DNSKEY
+            E:MISSING_RRSIG_FOR_ALG_DS
+  [!]        RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]  TXT: NODATA
+  [!!]   SOA: ns.parra.signed. admin.parra.signed. 2026082004 3600 900 604800 86400
+          E:MISSING_RRSIG_FOR_ALG_DS
+  [!]      RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]    PROOF:  [.]
+  [!!]     NSEC: parra.test. ns.parra.test. NS SOA RRSIG NSEC DNSKEY
+            E:MISSING_RRSIG_FOR_ALG_DS
+  [!]        RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]  AAAA: NODATA
+  [!!]   SOA: ns.parra.signed. admin.parra.signed. 2026082004 3600 900 604800 86400
+          E:MISSING_RRSIG_FOR_ALG_DS
+  [!]      RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]    PROOF:  [.]
+  [!!]     NSEC: parra.test. ns.parra.test. NS SOA RRSIG NSEC DNSKEY
+            E:MISSING_RRSIG_FOR_ALG_DS
+  [!]        RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+8nzwo3s4h5.parra.test
+  [!]  A: NXDOMAIN
+  [!!]   SOA: ns.parra.signed. admin.parra.signed. 2026082004 3600 900 604800 86400
+          E:MISSING_RRSIG_FOR_ALG_DS
+  [!]      RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]
+  [!]    PROOF:  [.]
+  [!!]     NSEC: parra.test. ns.parra.test. NS SOA RRSIG NSEC DNSKEY
+            E:MISSING_RRSIG_FOR_ALG_DS
+  [!]        RRSIG: parra.test/13/5001 (2026-12-04 - 2026-12-18) [.]

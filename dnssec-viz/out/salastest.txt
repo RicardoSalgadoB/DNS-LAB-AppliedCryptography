@@ -1,10 +1,63 @@
 . [.]
   [.]  DNSKEY: 13/10582/257 [.]
-  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
-test [!] [!!]
-  E:NO_SEP
-  [.]  DS: 13/16726/2 [-]
-  [.]    RRSIG: ./13/10582 (2026-12-01 - 2026-12-15) [.]
-  [!]  DNSKEY: INVALID_RCODE:SERVFAIL
-salas.test
-  [!]  A: INVALID_RCODE:SERVFAIL
+  [.]    RRSIG: ./13/10582 (2026-12-04 - 2026-12-18) [.]
+test [.] [.]
+  [.]  DS: 13/28572/2 [.]
+  [.]    RRSIG: ./13/10582 (2026-12-04 - 2026-12-18) [.]
+  [.]  DNSKEY: 13/28572/257 [.]
+  [.]    RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+salas.test [.] [.]
+  [.]  DS: 13/57619/2 [.]
+  [.]    RRSIG: test/13/28572 (2026-12-04 - 2026-12-18) [.]
+  [.]  DNSKEY: 13/57619/257 [.]
+  [.]    RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [.]
+  [!]  A: NODATA
+  [!]    SOA: ns.salas.signed. admin.salas.signed. 2026082004 3600 900 604800 86400
+  [!]      RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [!!]
+             E:SIGNATURE_INVALID
+  [.]    PROOF:  [.]
+  [.]      NSEC: salas.test. ns.salas.test. NS SOA RRSIG NSEC DNSKEY TYPE65534
+  [.]        RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]
+  [.]  NS: ns.salas.signed.
+  [.]    RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]
+  [!]  CNAME: NODATA
+  [!]    SOA: ns.salas.signed. admin.salas.signed. 2026082004 3600 900 604800 86400
+  [!]      RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [!!]
+             E:SIGNATURE_INVALID
+  [.]    PROOF:  [.]
+  [.]      NSEC: salas.test. ns.salas.test. NS SOA RRSIG NSEC DNSKEY TYPE65534
+  [.]        RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]
+  [!]  SOA: ns.salas.signed. admin.salas.signed. 2026082004 3600 900 604800 86400
+  [!]    RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [!!]
+           E:SIGNATURE_INVALID
+  [!]  MX: NODATA
+  [!]    SOA: ns.salas.signed. admin.salas.signed. 2026082004 3600 900 604800 86400
+  [!]      RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [!!]
+             E:SIGNATURE_INVALID
+  [.]    PROOF:  [.]
+  [.]      NSEC: salas.test. ns.salas.test. NS SOA RRSIG NSEC DNSKEY TYPE65534
+  [.]        RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]
+  [!]  TXT: NODATA
+  [!]    SOA: ns.salas.signed. admin.salas.signed. 2026082004 3600 900 604800 86400
+  [!]      RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [!!]
+             E:SIGNATURE_INVALID
+  [.]    PROOF:  [.]
+  [.]      NSEC: salas.test. ns.salas.test. NS SOA RRSIG NSEC DNSKEY TYPE65534
+  [.]        RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]
+  [!]  AAAA: NODATA
+  [!]    SOA: ns.salas.signed. admin.salas.signed. 2026082004 3600 900 604800 86400
+  [!]      RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [!!]
+             E:SIGNATURE_INVALID
+  [.]    PROOF:  [.]
+  [.]      NSEC: salas.test. ns.salas.test. NS SOA RRSIG NSEC DNSKEY TYPE65534
+  [.]        RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]
+us34j1mpe6.salas.test
+  [!]  A: NXDOMAIN
+  [!]    SOA: ns.salas.signed. admin.salas.signed. 2026082004 3600 900 604800 86400
+  [!]      RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-15) [!!]
+             E:SIGNATURE_INVALID
+  [.]    PROOF:  [.]
+  [.]      NSEC: salas.test. ns.salas.test. NS SOA RRSIG NSEC DNSKEY TYPE65534
+  [.]        RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]
+  [.]      NSEC: ns.salas.test. www.salas.test. A RRSIG NSEC
+  [.]        RRSIG: salas.test/13/57619 (2026-12-01 - 2026-12-14) [.]

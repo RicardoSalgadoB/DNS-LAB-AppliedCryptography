@@ -169,3 +169,21 @@ For zone enumeration:
 ```bash
 docker exec client nmap -sSU -p 53 --script dns-nsec-enum --script-args dns-nsec-enum.domains=alex.signed 172.30.0.44
 ```
+
+For usage of the audit tool with a single server (change between the recursive resolver with (`172.30.0.102`) and without (`172.30.0.100`) DNSSEC validation):
+
+```bash
+docker compose run --rm audit example.com -r 172.30.0.102
+```
+
+For usage of the audit tool to validate all servers (change between the recursive resolver with (`172.30.0.102`) and without (`172.30.0.100`) DNSSEC validation):
+
+```bash
+docker compose run --rm audit --targets @/data/targets.txt -r 172.30.0.102
+```
+
+For usage of the visualization tool with a single server:
+
+```bash
+docker compose run --rm dnssec-viz example.com
+```
